@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Комплимент дня</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(145deg, #fce4ec 0%, #f3e5f5 40%, #e8eaf6 100%);
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .flower {
+      position: absolute;
+      font-size: 3rem;
+      opacity: 0.15;
+      user-select: none;
+      pointer-events: none;
+      animation: floatFlower 20s infinite alternate ease-in-out;
+    }
+    .flower:nth-child(1) { top: 5%; left: 5%; animation-duration: 18s; }
+    .flower:nth-child(2) { bottom: 8%; right: 3%; animation-duration: 22s; }
+    .flower:nth-child(3) { top: 20%; right: 10%; animation-duration: 25s; }
+    .flower:nth-child(4) { bottom: 25%; left: 8%; animation-duration: 20s; }
+    .flower:nth-child(5) { top: 50%; left: 2%; animation-duration: 28s; }
+    .flower:nth-child(6) { top: 60%; right: 2%; animation-duration: 24s; }
+    .flower:nth-child(7) { top: 10%; left: 50%; animation-duration: 30s; }
+    .flower:nth-child(8) { bottom: 5%; left: 30%; animation-duration: 26s; }
+    @keyframes floatFlower {
+      0% { transform: translate(0,0) rotate(0deg) scale(1); }
+      100% { transform: translate(30px,-30px) rotate(15deg) scale(1.2); }
+    }
+    .card {
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 50px;
+      padding: 40px 30px;
+      max-width: 700px;
+      width: 100%;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+      border: 1px solid rgba(255,255,255,0.3);
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+    .greeting {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.8rem;
+      color: #6a1b4d;
+      margin-bottom: 10px;
+      opacity: 0.7;
+    }
+    .message-box {
+      min-height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 15px;
+      margin: 15px 0 25px;
+      background: rgba(255,255,255,0.3);
+      border-radius: 40px;
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+    #message {
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: #2c1e3a;
+      line-height: 1.4;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    #message.fade {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    .btn {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      border: none;
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 12px 25px rgba(245,87,108,0.3);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 18px 35px rgba(245,87,108,0.4);
+    }
+    .footer {
+      margin-top: 35px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      color: #4a2c3a;
+      opacity: 0.6;
+      border-top: 1px solid rgba(0,0,0,0.05);
+      padding-top: 25px;
+    }
+    .footer span {
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-link {
+      display: inline-block;
+      margin-top: 25px;
+      font-size: 1.1rem;
+      color: #6a1b4d;
+      text-decoration: none;
+      background: rgba(255,255,255,0.4);
+      padding: 10px 25px;
+      border-radius: 40px;
+      border: 1px solid rgba(255,255,255,0.5);
+      transition: 0.3s;
+      font-weight: 600;
+    }
+    .nav-link:hover {
+      background: rgba(255,255,255,0.7);
+      transform: scale(1.05);
+    }
+    @media (max-width: 600px) {
+      .card { padding: 30px 20px; }
+      #message { font-size: 1.6rem; }
+      .greeting { font-size: 2rem; }
+      .btn { padding: 14px 30px; font-size: 1rem; }
+      .footer { font-size: 1.5rem; }
+      .flower { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="flower">🌸</div><div class="flower">🌼</div><div class="flower">🌺</div>
+  <div class="flower">🌷</div><div class="flower">🌹</div><div class="flower">🌿</div>
+  <div class="flower">🍀</div><div class="flower">🌸</div>
+
+  <div class="card">
+    <div class="greeting">❤️ Сегодня для тебя ❤️</div>
+    <div class="message-box">
+      <div id="message"></div>
+    </div>
+    <button class="btn" id="newMsgBtn">✨ Новое сообщение ✨</button>
+    <div class="footer"><span>By armadillo</span></div>
+    <a href="countdown.html" class="nav-link">⏳ Смотреть отсчёт</a>
+  </div>
+
+  <script>
+    (function() {
+      // ------ БОЛЬШОЙ МАССИВ ГРАМОТНЫХ КОМПЛИМЕНТОВ ------
+      const messages = [
+        "Ты — самое прекрасное, что случилось со мной.",
+        "Твоя улыбка согревает даже самые холодные дни.",
+        "Ты невероятно талантлива и это восхищает.",
+        "С тобой мир становится ярче и добрее.",
+        "Ты — моя вдохновляющая звезда.",
+        "Твоя доброта безгранична, и это так ценно.",
+        "Ты умеешь делать этот мир лучше просто своим присутствием.",
+        "Ты — настоящее чудо, и я рад, что ты есть.",
+        "Твоя внутренняя красота ослепительна.",
+        "Ты умна, остроумна и невероятно обаятельна.",
+        "Твои глаза — как океан, в них хочется тонуть.",
+        "Ты делаешь мою жизнь насыщенной и счастливой.",
+        "Ты — идеальный пример того, как быть собой и сиять.",
+        "Твоя энергия заряжает всех вокруг.",
+        "Ты — лучшая версия себя, и это прекрасно.",
+        "С тобой даже обычный день становится праздником.",
+        "Ты заслуживаешь только самых тёплых слов.",
+        "Твой голос — как музыка, которую хочется слушать вечно.",
+        "Ты — самый добрый человек, которого я знаю.",
+        "Твоя улыбка — это мой личный источник света.",
+        "Ты — воплощение грации и стиля.",
+        "Твоя душа чиста, как утренняя роса.",
+        "Ты — моя главная поддержка и опора.",
+        "Ты умеешь слушать и слышать — это редкий дар.",
+        "Твои идеи всегда гениальны, ты — настоящий генератор вдохновения.",
+        "Ты — как солнечный луч, пробивающийся сквозь тучи.",
+        "Твоя любовь к жизни заразительна.",
+        "Ты — прекрасный друг, и я ценю это.",
+        "Твоя уверенность в себе восхищает и вдохновляет.",
+        "Ты умеешь радоваться мелочам, и это делает тебя особенной.",
+        "Ты — одна из тех, кто оставляет след в сердце.",
+        "Твоя улыбка — лучшее лекарство от грусти.",
+        "Ты — невероятная личность с огромным сердцем.",
+        "Ты — моя муза, мой источник творчества.",
+        "Твои глаза светятся добротой, и это завораживает.",
+        "Ты — человек, с которым хочется идти по жизни.",
+        "Ты — самый заботливый и нежный человек.",
+        "Твоя сила духа поражает.",
+        "Ты — подарок судьбы, и я бесконечно благодарен.",
+        "Ты умеешь превращать обычное в волшебное.",
+        "Ты — мой личный ангел-хранитель.",
+        "Твоя жизнерадостность заражает всех вокруг.",
+        "Ты — идеальный пример женственности и мудрости.",
+        "Ты умеешь находить прекрасное в каждом моменте.",
+        "Ты — моя любимая история, которую я хочу читать вечно.",
+        "Твой смех — самая красивая мелодия.",
+        "Ты — человек, которому можно доверить всё.",
+        "Ты — воплощение мечты, ставшей реальностью.",
+        "Твоя щедрость души не знает границ.",
+        "Ты — лучик света в моём мире.",
+        "Ты — та, ради кого хочется становиться лучше.",
+        "Твоя красота — это не только внешность, но и душа.",
+        "Ты — как редкий цветок, который нужно беречь.",
+        "Ты — моя самая большая удача.",
+        "Ты умеешь прощать и понимать — это высший дар.",
+        "Ты — человек, с которым никогда не бывает скучно.",
+        "Ты — воплощение гармонии и баланса.",
+        "Ты — та, кто делает этот мир добрее.",
+        "Ты — моя самая светлая мысль.",
+        "Ты — лучшая подруга, о которой можно только мечтать.",
+        "Ты — человек с огромным сердцем и чистой душой.",
+        "Ты умеешь делать счастливыми других — это твой талант.",
+        "Ты — как весенний ветер, приносящий обновление.",
+        "Ты — самое ценное сокровище в моей жизни.",
+        "Ты — та, кто всегда рядом в трудную минуту.",
+        "Ты умеешь видеть хорошее даже в плохом.",
+        "Ты — мой личный мотиватор и вдохновитель.",
+        "Ты — человек, с которым я хочу делиться всеми секретами.",
+        "Ты — свет, который освещает мой путь.",
+        "Ты — нежная, сильная и удивительная одновременно.",
+        "Ты — та, кто делает моё сердце биться чаще.",
+        "Ты — лучший слушатель и советчик.",
+        "Ты — человек, который никогда не предаст.",
+        "Ты — воплощение любви и заботы.",
+        "Ты — та, кто привносит радость в мою жизнь.",
+        "Ты — как глоток свежего воздуха в душный день.",
+        "Ты — удивительная, и это не требует доказательств.",
+        "Ты — моя самая любимая реальность.",
+        "Ты — человек, с которым я чувствую себя в безопасности.",
+        "Ты — мой источник счастья и вдохновения.",
+        "Ты — та, кто умеет радоваться за других.",
+        "Ты — прекрасный пример честности и искренности.",
+        "Ты — как драгоценный камень, который становится только ярче со временем.",
+        "Ты — моя опора и поддержка в любой ситуации.",
+        "Ты — та, кто умеет ценить моменты.",
+        "Ты — самая искренняя и открытая личность.",
+        "Ты — свет, который никогда не гаснет.",
+        "Ты — человек, который вдохновляет на великие дела.",
+        "Ты — невероятная, и я горжусь, что ты у меня есть.",
+        "Ты — та, с кем хочется стареть.",
+        "Ты — как утренняя заря, полная надежд.",
+        "Ты — лучший подарок, который я получил в жизни.",
+        "Ты — человек, который делает мир лучше.",
+        "Ты — моя самая тёплая мысль.",
+        "Ты — та, кто умеет прощать ошибки.",
+        "Ты — удивительный человек с большой душой.",
+        "Ты — моя путеводная звезда.",
+        "Ты — та, кто приносит свет в мою жизнь.",
+        "Ты — пример того, как нужно жить с любовью в сердце.",
+        "Ты — самый дорогой человек в моей жизни.",
+        "Ты — та, кто делает меня лучше каждый день.",
+        "Ты — как волшебная сказка, которая стала реальностью.",
+        "Ты — моя самая большая радость.",
+        "Ты — человек, с которым я хочу строить планы.",
+        "Ты — самая красивая душа, которую я знаю."
+      ];
+
+      // Функция получения случайного сообщения
+      function getRandomMessage() {
+        return messages[Math.floor(Math.random() * messages.length)];
+      }
+
+      const messageEl = document.getElementById('message');
+      const btn = document.getElementById('newMsgBtn');
+
+      function displayMessage() {
+        const msg = getRandomMessage();
+        messageEl.classList.add('fade');
+        setTimeout(() => {
+          messageEl.textContent = msg;
+          messageEl.classList.remove('fade');
+        }, 300);
+      }
+
+      // Первое сообщение при загрузке
+      displayMessage();
+
+      // Обработчик кнопки
+      btn.addEventListener('click', displayMessage);
+
+      // Пробел тоже обновляет
+      document.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && !e.repeat) {
+          e.preventDefault();
+          displayMessage();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
